@@ -1,0 +1,14 @@
+Package: orion
+Title: Orion-MSP and Orion-BiX tabular foundation models in R
+Version: 0.0.0.9000
+Authors@R: 
+    person("frank", "hull", , "frankiethull@proton.me", role = c("aut", "cre"))
+Description: Orion classification tabulation foundation models with R. 
+    Both Bi-Axial Meta-Learning for Tabular In-Context Learning and Multi-Scale Sparse Attention for Tabular In-Context Learning supported. 
+    Both ICL TFMs are developed by Lexsi Labs (github.com/Lexsi-Labs) and this package specifically contains R bindings to the Python code.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.2
+Imports: 
+    reticulate

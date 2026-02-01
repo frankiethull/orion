@@ -1,0 +1,85 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# orion
+
+<!-- badges: start -->
+<!-- badges: end -->
+
+The goal of orion is to provide R bindings to Lexsi Labs' Tabular Foundation Models, Orion-MSP & Orion-BiX.
+
+## Installation
+
+You can install the development version of orion like so:
+
+``` r
+pak::pak("frankiethull/orion")
+```
+
+## Example
+
+setting up a training & testing dataset for orion models. 
+
+```{r example}
+library(orion)
+library(rsample)
+orion::use_orion_env()
+
+corn_data <- maize::corn_data
+
+corn_splits <- initial_validation_split(corn_data)
+train <- training(corn_splits)
+validate <- validation(corn_splits)
+test <- testing(corn_splits)
+```
+
+### Orion-MSP
+
+Classification with Orion-MSP: Multi-Scale Sparse Attention for Tabular In-Context Learning.
+```{r}
+fit <- orion_msp_fit(
+ X = train |> dplyr::select(-type),  y = train$type
+)
+
+# Make predictions
+predictions <- predict(fit, test |> dplyr::select(-type))
+probs <- predict(fit, test |> dplyr::select(-type), type = "proba")
+
+predictions |> head()
+```
+
+```{r}
+probs |> head()
+```
+
+### Orion-BiX
+
+Classification with Orion-BiX: Bi-Axial Meta-Learning for Tabular In-Context Learning.
+
+```{r}
+fit_bix <- orion_bix_fit(
+ X = train |> dplyr::select(-type),  y = train$type
+)
+
+# Make predictions
+predictions_bix <- predict(fit_bix, test |> dplyr::select(-type))
+probs_bix <- predict(fit_bix, test |> dplyr::select(-type), type = "proba")
+
+predictions_bix |> head()
+```
+
+```{r}
+probs_bix |> head()
+```
